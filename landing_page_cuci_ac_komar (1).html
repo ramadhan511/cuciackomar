@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuci AC Komar - Jasa Service & Cuci AC Profesional Jakarta Timur</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1a365d',
+                        iceblue: '#ebf8ff',
+                        gold: '#ecc94b',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar to match the cool theme */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ebf8ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a365d;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ecc94b;
+        }
+        
+        /* Smooth wind breeze animations for the interactive AC unit */
+        @keyframes blowBreeze {
+            0% {
+                transform: translateY(0) scaleX(0.8);
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(60px) scaleX(1.3);
+                opacity: 0;
+            }
+        }
+        .breeze-wave-1 {
+            animation: blowBreeze 2.5s infinite ease-in-out;
+        }
+        .breeze-wave-2 {
+            animation: blowBreeze 2.5s infinite ease-in-out;
+            animation-delay: 0.8s;
+        }
+        .breeze-wave-3 {
+            animation: blowBreeze 2.5s infinite ease-in-out;
+            animation-delay: 1.6s;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-md border-b border-blue-100 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-navy rounded-xl flex items-center justify-center text-white shadow-lg shadow-navy/20 relative group">
+                        <i class="fa-solid fa-snowflake text-xl text-gold animate-spin" style="animation-duration: 8s;"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></span>
+                    </div>
+                    <div>
+                        <span class="text-lg font-extrabold text-navy tracking-tight block leading-tight">CUCI AC KOMAR</span>
+                        <span class="text-[10px] font-bold text-gold tracking-widest uppercase block -mt-0.5">Garansi Dingin & Bersih</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-slate-600 hover:text-navy font-semibold transition duration-200">Beranda</a>
+                    <a href="#features" class="text-slate-600 hover:text-navy font-semibold transition duration-200">Keunggulan</a>
+                    <a href="#about" class="text-slate-600 hover:text-navy font-semibold transition duration-200">Tentang Kami</a>
+                    <a href="#services" class="text-slate-600 hover:text-navy font-semibold transition duration-200">Layanan & Harga</a>
+                    <a href="#calculator" class="text-slate-600 hover:text-navy font-semibold transition duration-200">Kalkulator Biaya</a>
+                    <a href="#testi" class="text-slate-600 hover:text-navy font-semibold transition duration-200">Testimoni</a>
+                </div>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="tel:+6281310247505" class="text-navy font-bold flex items-center space-x-2 text-sm">
+                        <div class="w-8 h-8 rounded-full bg-iceblue flex items-center justify-center text-navy">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <span>0813-1024-7505</span>
+                    </a>
+                    <button onclick="openBookingModal()" class="bg-navy hover:bg-[#152c4d] text-white font-bold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 flex items-center space-x-2 border-b-4 border-gold">
+                        <i class="fa-brands fa-whatsapp text-lg text-green-400"></i>
+                        <span>Order Cuci AC</span>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-navy hover:text-gold focus:outline-none p-2 rounded-lg hover:bg-iceblue transition-colors">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-700 hover:text-navy hover:bg-iceblue font-semibold transition">Beranda</a>
+            <a href="#features" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-700 hover:text-navy hover:bg-iceblue font-semibold transition">Keunggulan</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-700 hover:text-navy hover:bg-iceblue font-semibold transition">Tentang Kami</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-700 hover:text-navy hover:bg-iceblue font-semibold transition">Layanan & Harga</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-700 hover:text-navy hover:bg-iceblue font-semibold transition">Kalkulator Biaya</a>
+            <a href="#testi" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-700 hover:text-navy hover:bg-iceblue font-semibold transition">Testimoni</a>
+            
+            <div class="pt-4 border-t border-slate-100 space-y-3">
+                <a href="tel:+6281310247505" class="flex items-center space-x-3 px-4 py-2 text-navy font-bold">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+62 813-1024-7505</span>
+                </a>
+                <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full bg-navy text-white font-bold py-3 px-4 rounded-xl shadow-md flex items-center justify-center space-x-2 border-b-4 border-gold">
+                    <i class="fa-brands fa-whatsapp text-lg text-green-400"></i>
+                    <span>Order Cuci AC Sekarang</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="pt-28 pb-16 md:pt-40 md:pb-24 bg-gradient-to-b from-iceblue via-white to-slate-50 relative overflow-hidden">
+        <!-- Floating shapes/icons representing cool air flow -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-blue-200/30 rounded-full blur-3xl -z-10 animate-pulse"></div>
+        <div class="absolute bottom-10 left-5 w-96 h-96 bg-iceblue/60 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left: Headlines & CTA -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white border border-blue-200 text-navy px-4 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-ping"></span>
+                        <span>Teknisi Siap Meluncur Hari Ini di Penggilingan & Sekitarnya!</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy tracking-tight leading-tight">
+                        AC Kurang Dingin? <br>
+                        <span class="text-blue-600 relative inline-block">
+                            Biar Komar AC
+                            <span class="absolute bottom-2 left-0 w-full h-3 bg-gold/30 -z-10 rounded"></span>
+                        </span> Yang Bereskan!
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0">
+                        Jasa service, bongkar pasang, tambah freon, dan cuci AC profesional terpercaya langsung ke lokasi Anda. Dingin maksimal, udara sehat bebas kuman, dikerjakan cepat & bergaransi.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-2">
+                        <button onclick="openBookingModal()" class="w-full sm:w-auto bg-navy hover:bg-[#152c4d] text-white font-bold px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl hover:shadow-navy/10 transform hover:-translate-y-1 transition-all duration-200 flex justify-center items-center space-x-3 border-b-4 border-gold">
+                            <i class="fa-brands fa-whatsapp text-xl text-green-400 animate-bounce"></i>
+                            <span>Pesan Layanan Sekarang</span>
+                        </button>
+                        <a href="#calculator" class="w-full sm:w-auto border-2 border-navy/20 hover:border-navy bg-white hover:bg-iceblue text-navy font-bold px-8 py-4 rounded-xl transition-all duration-200 text-center flex justify-center items-center space-x-2">
+                            <i class="fa-solid fa-calculator text-gold"></i>
+                            <span>Estimasi Biaya Cuci</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Trust Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 max-w-lg mx-auto lg:mx-0 text-center">
+                        <div class="p-2">
+                            <i class="fa-solid fa-shield-halved text-navy text-2xl mb-1 block"></i>
+                            <span class="text-xs sm:text-sm font-bold text-navy block">Garansi 14 Hari</span>
+                        </div>
+                        <div class="p-2">
+                            <i class="fa-solid fa-file-invoice-dollar text-navy text-2xl mb-1 block"></i>
+                            <span class="text-xs sm:text-sm font-bold text-navy block">Harga Jujur</span>
+                        </div>
+                        <div class="p-2">
+                            <i class="fa-solid fa-circle-check text-navy text-2xl mb-1 block"></i>
+                            <span class="text-xs sm:text-sm font-bold text-navy block">Teknisi Ahli</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Interactive AC Mockup Visual (Replacing Status Tracker) -->
+                <div class="lg:col-span-5 relative">
+                    <div class="bg-gradient-to-br from-navy to-slate-900 p-8 rounded-3xl shadow-2xl border-4 border-slate-800 relative z-10 flex flex-col items-center">
+                        <!-- LED Room Ambient Indicator -->
+                        <div class="w-full flex justify-between items-center text-xs text-blue-200 mb-6 font-semibold">
+                            <span class="flex items-center space-x-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse" id="ac-led-status"></span>
+                                <span id="ac-status-text">AC Aktif (Cooling)</span>
+                            </span>
+                            <span class="bg-white/10 px-2.5 py-1 rounded-full"><i class="fa-solid fa-snowflake text-gold mr-1"></i> Mode Sejuk</span>
+                        </div>
+
+                        <!-- Wall Air Conditioner Mockup -->
+                        <div class="w-full bg-white rounded-2xl shadow-inner border border-slate-200 p-4 relative flex flex-col justify-between h-32 transition-all duration-500" id="ac-unit-frame">
+                            <!-- AC Upper vents grid -->
+                            <div class="w-full h-1 bg-slate-200 rounded-full opacity-60"></div>
+                            
+                            <!-- Brand & Digital Temperature LED Display -->
+                            <div class="flex justify-between items-center mt-2 px-2">
+                                <div class="flex flex-col">
+                                    <span class="text-[10px] font-black text-navy/70 tracking-widest uppercase">KOMAR</span>
+                                    <span class="text-[6px] font-bold text-slate-400 -mt-0.5">INVERTER TECHNOLOGY</span>
+                                </div>
+                                <div class="bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1 text-center flex items-center justify-center transition-all duration-300" id="ac-screen-bg">
+                                    <span class="text-xl font-mono font-black text-blue-600 tracking-tighter" id="ac-temp-screen">16°C</span>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Air Outlet Flap and LED Indicator light -->
+                            <div class="w-full flex justify-between items-end border-t border-slate-100 pt-2 px-1">
+                                <div class="w-3 h-1 rounded-full bg-green-500" id="ac-power-led"></div>
+                                <div class="w-5/6 h-2 bg-slate-100 rounded-b-xl border border-slate-200/60 shadow-sm transform origin-top transition-transform duration-500" id="ac-flap"></div>
+                                <div class="w-3 h-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Animated Floating Breeze Waves (Cool Wind Effect) -->
+                        <div class="w-full h-16 relative flex justify-around items-start overflow-hidden mt-2" id="breeze-container">
+                            <div class="w-0.5 h-10 bg-gradient-to-b from-blue-400 to-transparent rounded-full opacity-0 breeze-wave-1"></div>
+                            <div class="w-0.5 h-12 bg-gradient-to-b from-blue-300 to-transparent rounded-full opacity-0 breeze-wave-2"></div>
+                            <div class="w-0.5 h-10 bg-gradient-to-b from-sky-400 to-transparent rounded-full opacity-0 breeze-wave-3"></div>
+                            <div class="w-0.5 h-14 bg-gradient-to-b from-blue-400 to-transparent rounded-full opacity-0 breeze-wave-1"></div>
+                            <div class="w-0.5 h-10 bg-gradient-to-b from-blue-300 to-transparent rounded-full opacity-0 breeze-wave-2"></div>
+                        </div>
+
+                        <!-- Interactive Remote Controller Panel -->
+                        <div class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl space-y-4">
+                            <p class="text-center text-xs font-bold uppercase tracking-wider text-gold"><i class="fa-solid fa-gamepad mr-1.5"></i>Uji Coba Remote AC</p>
+                            
+                            <div class="grid grid-cols-3 gap-3">
+                                <!-- Temp Down -->
+                                <button onclick="changeAcTemp(-1)" class="bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 px-3 rounded-xl transition flex flex-col items-center justify-center space-y-1 group">
+                                    <i class="fa-solid fa-minus text-xs group-hover:text-gold"></i>
+                                    <span class="text-[10px] tracking-tight">Suhu -</span>
+                                </button>
+                                
+                                <!-- Power Button Toggle -->
+                                <button onclick="toggleAcPower()" class="bg-red-600 hover:bg-red-700 text-white font-black py-2.5 px-3 rounded-xl transition flex flex-col items-center justify-center space-y-1 shadow-lg shadow-red-600/20" id="btn-power">
+                                    <i class="fa-solid fa-power-off text-sm"></i>
+                                    <span class="text-[10px] tracking-tight">ON/OFF</span>
+                                </button>
+
+                                <!-- Temp Up -->
+                                <button onclick="changeAcTemp(1)" class="bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 px-3 rounded-xl transition flex flex-col items-center justify-center space-y-1 group">
+                                    <i class="fa-solid fa-plus text-xs group-hover:text-gold"></i>
+                                    <span class="text-[10px] tracking-tight">Suhu +</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Informative Banner below interactive elements -->
+                        <div class="mt-6 flex gap-3 items-center bg-white/10 border border-white/10 p-4 rounded-2xl w-full">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xl text-gold"></i>
+                            <div class="text-left">
+                                <p class="text-xs text-blue-100 font-semibold">Ingin AC Sejuk Seperti Mockup?</p>
+                                <p class="text-xs text-slate-300">Hubungi Pak Komar untuk cuci unit berkala!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Background Card -->
+                    <div class="absolute -bottom-6 -left-6 w-1/2 h-1/2 bg-blue-100/60 rounded-3xl -z-10 transform -rotate-3"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-navy font-extrabold uppercase tracking-widest text-xs px-3 py-1 bg-iceblue rounded-full text-center inline-block">Mengapa Kami?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">Standar Tinggi Untuk Kenyamanan Anda</h2>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full"></div>
+                <p class="text-slate-600">Setiap pengerjaan unit AC ditangani dengan penuh ketelitian menggunakan peralatan profesional agar awet dan bersih maksimal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+                <!-- Feature 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-blue-200 hover:bg-white hover:shadow-xl hover:shadow-navy/5 transform hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-iceblue group-hover:bg-navy text-navy group-hover:text-gold rounded-2xl flex items-center justify-center transition-all duration-300 mb-6 shadow-md">
+                        <i class="fa-solid fa-clock-retro text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy mb-3">Tepat Waktu & Cepat</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Kami menghargai waktu Anda. Teknisi kami akan datang sesuai jadwal kesepakatan tanpa molor.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-blue-200 hover:bg-white hover:shadow-xl hover:shadow-navy/5 transform hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-iceblue group-hover:bg-navy text-navy group-hover:text-gold rounded-2xl flex items-center justify-center transition-all duration-300 mb-6 shadow-md">
+                        <i class="fa-solid fa-handshake-angle text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy mb-3">Transparansi Biaya</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Tidak ada biaya tersembunyi. Semua harga dihitung transparan sesuai dengan daftar tarif resmi kami.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-blue-200 hover:bg-white hover:shadow-xl hover:shadow-navy/5 transform hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-iceblue group-hover:bg-navy text-navy group-hover:text-gold rounded-2xl flex items-center justify-center transition-all duration-300 mb-6 shadow-md">
+                        <i class="fa-solid fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy mb-3">Teknisi Berpengalaman</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Bukan teknisi amatir. AC Anda ditangani langsung oleh tim berpengalaman bertahun-tahun.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-blue-200 hover:bg-white hover:shadow-xl hover:shadow-navy/5 transform hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-iceblue group-hover:bg-navy text-navy group-hover:text-gold rounded-2xl flex items-center justify-center transition-all duration-300 mb-6 shadow-md">
+                        <i class="fa-solid fa-shield-heart text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy mb-3">Garansi 14 Hari Kerja</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Garansi penuh untuk kenyamanan Anda. Jika ada keluhan pasca-service, kami tangani tanpa biaya tambahan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-slate-50 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Graphic Vector Side -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 bg-navy rounded-2xl -z-10"></div>
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100 relative overflow-hidden">
+                        <div class="h-64 sm:h-80 bg-gradient-to-tr from-navy to-blue-800 rounded-2xl flex flex-col justify-end p-6 relative">
+                            <div class="absolute inset-0 bg-black/10"></div>
+                            <!-- Small animated cooling wave -->
+                            <div class="absolute top-6 left-6 text-white text-3xl font-extrabold flex items-center space-x-2">
+                                <i class="fa-solid fa-wind animate-pulse text-gold"></i>
+                                <span class="text-lg font-bold">KOMAR AC</span>
+                            </div>
+                            <div class="absolute top-4 right-4 w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white backdrop-blur-sm">
+                                <i class="fa-solid fa-check-double text-gold text-lg"></i>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white z-10 leading-snug">Solusi Sejuk Instan untuk AC Anda</h4>
+                            <p class="text-blue-100 text-xs mt-2 z-10">Kami siap menjaga AC di rumah, kos-kosan, ruko, kantor, hingga pabrik agar senantiasa beroperasi optimal.</p>
+                        </div>
+                        <div class="mt-6 grid grid-cols-2 gap-4">
+                            <div class="bg-iceblue p-4 rounded-2xl text-center border border-blue-200/50">
+                                <span class="block text-2xl font-extrabold text-navy">100%</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Garansi Puas</span>
+                            </div>
+                            <div class="bg-iceblue p-4 rounded-2xl text-center border border-blue-200/50">
+                                <span class="block text-2xl font-extrabold text-navy">Cakung</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Jakarta Timur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Text Content Side -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-navy font-extrabold uppercase tracking-widest text-xs px-3 py-1 bg-iceblue rounded-full inline-block">Tentang Cuci AC Komar</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">Melayani Dengan Keahlian & Ketulusan dari Cakung untuk Jakarta</h2>
+                    <div class="w-20 h-1 bg-gold rounded-full"></div>
+                    <p class="text-slate-600 leading-relaxed">
+                        <strong>Cuci AC Komar</strong> adalah penyedia layanan spesialis perawatan Air Conditioner (AC) yang berfokus memberikan udara sehat, sejuk, dan higienis di wilayah Jakarta Timur dan sekitarnya. Bertempat di Kp. Pisangan, Penggilingan, Cakung, kami beroperasional dengan integritas tinggi dan mengedepankan kualitas kerja.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Kami paham betul bahwa AC yang kotor tidak hanya menurunkan kinerja pendinginan, melainkan juga menumpuk bakteri dan debu berbahaya yang dapat mengganggu kesehatan keluarga. Oleh karena itu, tim kami dibekali perlengkapan pembersihan menyeluruh yang steril, ramah lingkungan, serta aman untuk perangkat AC Anda.
+                    </p>
+
+                    <!-- Feature checkmark grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-iceblue text-navy rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs text-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy text-sm">Alamat Fisik Jelas</h4>
+                                <p class="text-xs text-slate-500">Berlokasi di Kp. Pisangan, Kel. Penggilingan, Kec. Cakung.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-iceblue text-navy rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs text-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy text-sm">Respons Darurat</h4>
+                                <p class="text-xs text-slate-500">Penanganan kendala kebocoran / mati mendadak.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-iceblue text-navy rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs text-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy text-sm">Peralatan Lengkap</h4>
+                                <p class="text-xs text-slate-500">Jet steam pressure tinggi & penampung air anti ciprat.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-iceblue text-navy rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs text-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy text-sm">Layanan Ramah & Sopan</h4>
+                                <p class="text-xs text-slate-500">Teknisi jujur yang selalu ramah kepada pelanggan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-navy font-extrabold uppercase tracking-widest text-xs px-3 py-1 bg-iceblue rounded-full inline-block">Layanan & Tarif Resmi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">Harga Terbaik & Transparan Tanpa Tipu-Tipu</h2>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full"></div>
+                <p class="text-slate-600">Pilih jenis layanan AC yang sesuai kebutuhan Anda. Seluruh pengerjaan bergaransi penuh.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+                <!-- Service Card 1 -->
+                <div class="bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-navy/10 hover:border-navy transition-all duration-300 flex flex-col justify-between group">
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-blue-100 text-navy font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Paling Sering</span>
+                            <div class="w-12 h-12 bg-iceblue text-navy group-hover:bg-navy group-hover:text-white rounded-2xl flex items-center justify-center transition-all duration-300">
+                                <i class="fa-solid fa-snowflake text-xl text-gold"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-black text-navy group-hover:text-blue-700 transition">Cuci AC Split</h3>
+                        <p class="text-slate-500 text-sm mt-3">Pembersihan menyeluruh filter, evaporator, blower indoor & kondensor outdoor menggunakan air bertekanan tinggi.</p>
+                        <ul class="mt-6 space-y-3 text-xs text-slate-600">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Pembersihan Bak Drainase</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Pengecekan Voltase & Freon</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Untuk Ukuran AC 0.5 - 2 PK</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-iceblue/60 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block uppercase font-bold">Harga Mulai</span>
+                            <span class="text-lg font-black text-navy">Rp 75.000<span class="text-xs text-slate-500 font-medium"> /unit</span></span>
+                        </div>
+                        <button onclick="openBookingModal('Cuci AC Split')" class="bg-navy hover:bg-gold hover:text-navy text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-300">Pilih</button>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white border-2 border-navy rounded-3xl overflow-hidden shadow-xl shadow-navy/5 relative flex flex-col justify-between group">
+                    <div class="absolute top-0 right-1/2 translate-x-1/2 bg-gold text-navy font-extrabold text-[10px] px-6 py-1.5 rounded-b-xl uppercase tracking-wider">Rekomendasi</div>
+                    <div class="p-8 pt-12">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Perawatan</span>
+                            <div class="w-12 h-12 bg-iceblue text-navy rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-gas-pump text-xl text-gold"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-black text-navy">Tambah / Isi Freon</h3>
+                        <p class="text-slate-500 text-sm mt-3">Mengisi kembali tekanan gas pendingin AC tipe R22, R32, atau R410 agar hembusan udara terasa membekukan & segar.</p>
+                        <ul class="mt-6 space-y-3 text-xs text-slate-600">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Pengecekan Kebocoran Pipa</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Pengisian Presisi Sesuai Amper</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Sedia Tipe Freon R32 & R410a</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-iceblue border-t border-blue-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-navy block uppercase font-bold">Harga Mulai</span>
+                            <span class="text-lg font-black text-navy">Rp 150.000<span class="text-xs text-slate-500 font-medium"> /unit</span></span>
+                        </div>
+                        <button onclick="openBookingModal('Tambah / Isi Freon')" class="bg-navy hover:bg-gold hover:text-navy text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-300">Pilih</button>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-navy/10 hover:border-navy transition-all duration-300 flex flex-col justify-between group">
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-purple-100 text-purple-800 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Instalasi</span>
+                            <div class="w-12 h-12 bg-iceblue text-navy group-hover:bg-navy group-hover:text-white rounded-2xl flex items-center justify-center transition-all duration-300">
+                                <i class="fa-solid fa-truck-ramp-box text-xl text-gold"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-black text-navy group-hover:text-blue-700 transition">Bongkar Pasang AC</h3>
+                        <p class="text-slate-500 text-sm mt-3">Pemindahan unit AC lama ke lokasi baru, atau pemasangan AC baru dari box dengan instalasi pipa rapi standar kelistrikan aman.</p>
+                        <ul class="mt-6 space-y-3 text-xs text-slate-600">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Vakum Unit Pasca Pasang</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Pengecekan Kebocoran Flaring</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Garansi Pasang Dingin</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-iceblue/60 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block uppercase font-bold">Harga Mulai</span>
+                            <span class="text-lg font-black text-navy">Rp 250.000<span class="text-xs text-slate-500 font-medium"> /unit</span></span>
+                        </div>
+                        <button onclick="openBookingModal('Bongkar Pasang AC')" class="bg-navy hover:bg-gold hover:text-navy text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-300">Pilih</button>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-navy/10 hover:border-navy transition-all duration-300 flex flex-col justify-between group">
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-red-100 text-red-800 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Heavy Duty</span>
+                            <div class="w-12 h-12 bg-iceblue text-navy group-hover:bg-navy group-hover:text-white rounded-2xl flex items-center justify-center transition-all duration-300">
+                                <i class="fa-solid fa-circle-radiation text-xl text-gold"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-black text-navy group-hover:text-blue-700 transition">Service Overhaul</h3>
+                        <p class="text-slate-500 text-sm mt-3">Layanan "cuci besar" untuk AC berlendir parah atau bocor air bandel. Unit indoor diturunkan penuh dan dibersihkan berkeping-keping.</p>
+                        <ul class="mt-6 space-y-3 text-xs text-slate-600">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Pembersihan Bak Belakang Evap</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Sterilisasi Lumut Mengendap</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-navy"></i>
+                                <span>Solusi Terbaik AC Bau & Macet</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-iceblue/60 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block uppercase font-bold">Harga Mulai</span>
+                            <span class="text-lg font-black text-navy">Rp 350.000<span class="text-xs text-slate-500 font-medium"> /unit</span></span>
+                        </div>
+                        <button onclick="openBookingModal('Service Overhaul')" class="bg-navy hover:bg-gold hover:text-navy text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-300">Pilih</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CALCULATOR SECTION -->
+    <section id="calculator" class="py-20 bg-gradient-to-br from-navy to-slate-900 text-white relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Calc Left -->
+                <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+                    <span class="bg-gold text-navy font-extrabold uppercase tracking-widest text-xs px-4 py-1.5 rounded-full inline-block">Kalkulator Transparan</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Hitung Estimasi Biaya Service AC Anda</h2>
+                    <p class="text-blue-100 leading-relaxed text-sm sm:text-base">
+                        Gunakan kalkulator otomatis kami untuk merencanakan biaya perawatan AC di rumah Anda tanpa khawatir biaya tak terduga. Silakan pilih layanan dan masukkan jumlah unit AC Anda.
+                    </p>
+                    <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10 text-xs text-left inline-block w-full">
+                        <i class="fa-solid fa-circle-info mr-2 text-gold"></i>
+                        <span>Estimasi ini belum termasuk harga penggantian sparepart (seperti pipa atau dinamo) jika terdapat kerusakan berat pada unit Anda.</span>
+                    </div>
+                </div>
+
+                <!-- Calc Right (Interactive Form) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl text-slate-800 border-t-8 border-gold">
+                        <h3 class="text-xl sm:text-2xl font-black text-navy border-b border-slate-100 pb-4 mb-6">
+                            <i class="fa-solid fa-calculator text-gold mr-2"></i>Kalkulator Estimasi Biaya
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <!-- AC Quantity Picker -->
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-500 mb-2">Jumlah Unit AC Anda</label>
+                                <div class="flex items-center space-x-3">
+                                    <button onclick="decrementUnits()" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 text-slate-800 font-black rounded-xl text-lg transition flex items-center justify-center">-</button>
+                                    <input type="number" id="calc-units" value="1" min="1" max="50" class="w-full text-center bg-slate-50 border border-slate-200 rounded-xl py-3 font-bold text-lg text-navy focus:outline-none focus:border-navy">
+                                    <button onclick="incrementUnits()" class="w-12 h-12 bg-slate-100 hover:bg-slate-200 text-slate-800 font-black rounded-xl text-lg transition flex items-center justify-center">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Services Type Radio Select -->
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-500 mb-2">Pilih Jenis Layanan Utama</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="border-2 border-navy bg-iceblue rounded-2xl p-4 flex items-center justify-between cursor-pointer transition relative" id="calc-service-wash-label">
+                                        <input type="radio" name="calc-service-type" value="wash" checked class="sr-only" onchange="updateCalculations()">
+                                        <div>
+                                            <span class="block font-bold text-navy text-sm">Cuci AC Split Regular</span>
+                                            <span class="text-xs text-slate-500">Rp 75.000 / unit</span>
+                                        </div>
+                                        <i class="fa-solid fa-circle-check text-navy text-lg" id="calc-service-wash-check"></i>
+                                    </label>
+
+                                    <label class="border-2 border-slate-200 bg-white rounded-2xl p-4 flex items-center justify-between cursor-pointer transition relative" id="calc-service-overhaul-label">
+                                        <input type="radio" name="calc-service-type" value="overhaul" class="sr-only" onchange="updateCalculations()">
+                                        <div>
+                                            <span class="block font-bold text-navy text-sm">Service Cuci Overhaul</span>
+                                            <span class="text-xs text-slate-500">Rp 350.000 / unit</span>
+                                        </div>
+                                        <i class="fa-regular fa-circle text-slate-300 text-lg" id="calc-service-overhaul-check"></i>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Add-on Extras Options -->
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-500 mb-2">Layanan Tambahan (Opsional)</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="border border-slate-200 rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all hover:bg-slate-50" id="addon-freon-label">
+                                        <input type="checkbox" id="calc-addon-freon" class="sr-only" onchange="toggleAddon('freon')">
+                                        <span class="text-xs font-semibold text-slate-700">Isi Freon R32/R410 (+Rp150k)</span>
+                                        <i class="fa-regular fa-square text-slate-300 text-base" id="addon-freon-check"></i>
+                                    </label>
+                                    <label class="border border-slate-200 rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all hover:bg-slate-50" id="addon-unmount-label">
+                                        <input type="checkbox" id="calc-addon-unmount" class="sr-only" onchange="toggleAddon('unmount')">
+                                        <span class="text-xs font-semibold text-slate-700">Jasa Bongkar AC (+Rp100k)</span>
+                                        <i class="fa-regular fa-square text-slate-300 text-base" id="addon-unmount-check"></i>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Calculations breakdown banner inside card -->
+                            <div class="bg-iceblue rounded-2xl p-5 border border-blue-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                                <div>
+                                    <span class="text-[10px] text-slate-500 block font-bold uppercase tracking-wide">Estimasi Total Biaya</span>
+                                    <span class="text-3xl font-black text-navy" id="calc-total-display">Rp 75.000</span>
+                                </div>
+                                <button onclick="bookWithCalculatedPrice()" class="w-full sm:w-auto bg-navy hover:bg-gold hover:text-navy text-white hover:shadow-lg font-bold py-4 px-6 rounded-xl transition shadow-md flex items-center justify-center space-x-2 border-b-4 border-gold">
+                                    <i class="fa-solid fa-paper-plane text-green-400"></i>
+                                    <span>Pesan Sesuai Estimasi</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL SECTION -->
+    <section id="testi" class="py-20 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-navy font-extrabold uppercase tracking-widest text-xs px-3 py-1 bg-iceblue rounded-full inline-block">Ulasan Jujur Pelanggan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">Kepuasan Dingin Maksimal & Bergaransi</h2>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full"></div>
+                <p class="text-slate-600">Ribuan AC di wilayah Cakung, Penggilingan, Klender, Duren Sawit, dan sekitarnya telah kami kembalikan ke performa dingin terbaiknya.</p>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <!-- Card 1 (Ice Blue background #ebf8ff) -->
+                <div class="bg-iceblue p-8 rounded-3xl border border-blue-100 shadow-md relative hover:shadow-xl transition-all duration-300">
+                    <div class="absolute -top-5 left-8 w-10 h-10 bg-navy text-gold rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-quote-left text-sm"></i>
+                    </div>
+                    <!-- Rating Stars -->
+                    <div class="flex space-x-1 text-gold mb-4 mt-2">
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                    </div>
+                    <p class="text-navy font-medium text-sm leading-relaxed mb-6 italic">
+                        "AC di kamar tidur tiba-tiba tidak dingin dan meneteskan air deras malam-malam. Keesokan paginya saya hubungi Pak Komar, teknisi langsung datang tepat waktu ke daerah Penggilingan. AC langsung dibersihkan dan lancar lagi. Sangat profesional!"
+                    </p>
+                    <div class="flex items-center space-x-3 border-t border-navy/10 pt-4">
+                        <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-extrabold text-sm border-2 border-gold">RF</div>
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">Rian Fakhrurozi</h4>
+                            <span class="text-[10px] text-slate-500 font-semibold uppercase">Warga Penggilingan, Cakung</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 (White background) -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-md relative hover:shadow-xl transition-all duration-300">
+                    <div class="absolute -top-5 left-8 w-10 h-10 bg-navy text-gold rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-quote-left text-sm"></i>
+                    </div>
+                    <!-- Rating Stars -->
+                    <div class="flex space-x-1 text-gold mb-4 mt-2">
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 italic">
+                        "Sudah langganan cuci AC sama Pak Komar selama setahun ini untuk ruko jualan di sekitar Cakung. Harganya jujur banget, freon dicek kalau beneran kurang baru dibilang kurang. Tidak pernah over-claim atau aneh-aneh. Sangat direkomendasikan!"
+                    </p>
+                    <div class="flex items-center space-x-3 border-t border-slate-200 pt-4">
+                        <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-extrabold text-sm border-2 border-gold">HS</div>
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">Hendra Sugianto</h4>
+                            <span class="text-[10px] text-slate-500 font-semibold uppercase">Pemilik Ruko Kuliner</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Ice Blue background #ebf8ff) -->
+                <div class="bg-iceblue p-8 rounded-3xl border border-blue-100 shadow-md relative hover:shadow-xl transition-all duration-300">
+                    <div class="absolute -top-5 left-8 w-10 h-10 bg-navy text-gold rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-quote-left text-sm"></i>
+                    </div>
+                    <!-- Rating Stars -->
+                    <div class="flex space-x-1 text-gold mb-4 mt-2">
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <i class="fa-solid fa-star text-sm"></i>
+                    </div>
+                    <p class="text-navy font-medium text-sm leading-relaxed mb-6 italic">
+                        "Pelayanan super bersih. Air bekas cuci AC ditampung rapi sehingga dinding kamar tidak kotor sama sekali. Harganya juga bersahabat banget dibanding tempat service lain. Terima kasih banyak Cuci AC Komar!"
+                    </p>
+                    <div class="flex items-center space-x-3 border-t border-navy/10 pt-4">
+                        <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-extrabold text-sm border-2 border-gold">NK</div>
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">Nurul Kamila</h4>
+                            <span class="text-[10px] text-slate-500 font-semibold uppercase">Ibu Rumah Tangga</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION (CTA) SECTION -->
+    <section class="py-16 bg-iceblue border-t border-b border-blue-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-navy rounded-3xl p-8 sm:p-12 text-white shadow-xl flex flex-col md:flex-row justify-between items-center gap-8 relative overflow-hidden border-b-8 border-gold">
+                <!-- Accent gold light circles -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-2xl"></div>
+
+                <div class="space-y-4 max-w-xl text-center md:text-left z-10">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">Butuh Jasa Service AC Cepat Hari Ini?</h3>
+                    <p class="text-blue-100 text-sm sm:text-base">Hubungi Tim Cuci AC Komar sekarang juga. Kami siap melayani wilayah Cakung, Duren Sawit, Pulogadung, Bekasi Barat, dan sekitarnya!</p>
+                </div>
+
+                <div class="flex-shrink-0 z-10 w-full md:w-auto">
+                    <a href="https://api.whatsapp.com/send?phone=6281310247505&text=Halo%20Cuci%20AC%20Komar%2C%20saya%20tertarik%20untuk%20order%20jasa%20cuci%20AC%20ke%20rumah%20saya." target="_blank" class="w-full md:w-auto bg-gold hover:bg-yellow-400 text-navy font-black px-8 py-4 rounded-xl shadow-lg transform hover:-translate-y-1 transition duration-200 flex items-center justify-center space-x-3">
+                        <i class="fa-brands fa-whatsapp text-xl text-navy"></i>
+                        <span>Hubungi via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#11223b] text-slate-400 pt-16 pb-8 border-t border-navy">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+                
+                <!-- Branding info column -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-navy rounded-xl flex items-center justify-center text-white border border-gold">
+                            <i class="fa-solid fa-snowflake text-lg text-gold animate-spin"></i>
+                        </div>
+                        <span class="text-lg font-black text-white tracking-tight">CUCI AC KOMAR</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Layanan prima service AC terpercaya di Jakarta Timur. Kami mengedepankan kualitas pengerjaan, kejujuran diagnosis, serta kenyamanan pendinginan ruang udara Anda.
+                    </p>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="#" class="w-8 h-8 rounded-full bg-navy/80 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition duration-200"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-navy/80 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition duration-200"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="https://api.whatsapp.com/send?phone=6281310247505" target="_blank" class="w-8 h-8 rounded-full bg-navy/80 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition duration-200"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation links column -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="text-white font-extrabold text-xs tracking-wider uppercase border-l-4 border-gold pl-2">Menu Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-gold transition">Beranda Utama</a></li>
+                        <li><a href="#features" class="hover:text-gold transition">Keunggulan Layanan</a></li>
+                        <li><a href="#about" class="hover:text-gold transition">Tentang Kami</a></li>
+                        <li><a href="#services" class="hover:text-gold transition">Layanan & Harga</a></li>
+                        <li><a href="#calculator" class="hover:text-gold transition">Kalkulator Estimasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info Column (Cakung Address & Phone No) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="text-white font-extrabold text-xs tracking-wider uppercase border-l-4 border-gold pl-2">Alamat & Kontak Kami</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-gold mt-1 flex-shrink-0 text-base"></i>
+                            <span class="leading-relaxed">
+                                Kp. Pisangan RT 009 RW 003 No. 49, Kel. Penggilingan, Kec. Cakung, Jakarta Timur, DKI Jakarta 13940
+                            </span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-gold flex-shrink-0"></i>
+                            <a href="tel:+6281310247505" class="hover:text-gold transition">+62 813-1024-7505</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-gold flex-shrink-0"></i>
+                            <span>service@cuciackomar.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom copyrighted legal notes -->
+            <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2026 Cuci AC Komar. Hak Cipta Dilindungi Undang-Undang.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-white transition">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL (POPUP FORM) -->
+    <div id="booking-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <!-- Modal Card container -->
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300 relative border-t-8 border-gold" id="modal-card">
+            
+            <!-- Close Button Header -->
+            <div class="bg-navy p-6 text-white flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-snowflake text-xl text-gold animate-pulse"></i>
+                    <h3 class="font-extrabold text-lg">Pesan Service AC Komar</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="text-white/80 hover:text-white focus:outline-none text-xl p-1.5 bg-white/10 rounded-full hover:bg-white/20 transition-all">
+                    <i class="fa-solid fa-xmark px-1"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Form -->
+            <form id="booking-form" onsubmit="handleFormSubmission(event)" class="p-6 sm:p-8 space-y-4">
+                
+                <!-- Input Name -->
+                <div>
+                    <label for="booking-name" class="block text-xs font-bold uppercase text-slate-500 mb-1">Nama Lengkap</label>
+                    <input type="text" id="booking-name" required placeholder="Contoh: Bpk. Akhmad Fauzi" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy font-semibold text-slate-800">
+                </div>
+
+                <!-- Input Phone -->
+                <div>
+                    <label for="booking-phone" class="block text-xs font-bold uppercase text-slate-500 mb-1">Nomor WhatsApp</label>
+                    <input type="tel" id="booking-phone" required placeholder="Contoh: 081234567890" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy font-semibold text-slate-800">
+                </div>
+
+                <!-- Selection Service -->
+                <div>
+                    <label for="booking-service" class="block text-xs font-bold uppercase text-slate-500 mb-1">Pilih Jenis Layanan Utama</label>
+                    <select id="booking-service" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy font-semibold text-slate-800">
+                        <option value="Cuci AC Split (Regular)">Cuci AC Split (Regular) - Rp75k/unit</option>
+                        <option value="Tambah / Isi Freon AC">Tambah / Isi Freon AC - Rp150k</option>
+                        <option value="Bongkar Pasang AC">Bongkar Pasang AC - Rp250k</option>
+                        <option value="Service Overhaul (Cuci Turun Evap)">Service Overhaul (Cuci Turun Evap) - Rp350k</option>
+                    </select>
+                </div>
+
+                <!-- Input AC Quantity -->
+                <div>
+                    <label for="booking-units" class="block text-xs font-bold uppercase text-slate-500 mb-1">Jumlah Unit AC</label>
+                    <input type="number" id="booking-units" value="1" min="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy font-semibold text-slate-800">
+                </div>
+
+                <!-- Input Address -->
+                <div>
+                    <label for="booking-address" class="block text-xs font-bold uppercase text-slate-500 mb-1">Alamat Lengkap Rumah / Lokasi</label>
+                    <textarea id="booking-address" required rows="3" placeholder="Sebutkan alamat lengkap & patokan jalan / gang dekat Penggilingan atau Cakung" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy font-semibold text-slate-800"></textarea>
+                </div>
+
+                <!-- CTA Submit -->
+                <button type="submit" class="w-full bg-navy hover:bg-[#152c4d] text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2 border-b-4 border-gold">
+                    <i class="fa-brands fa-whatsapp text-lg text-green-400"></i>
+                    <span>Kirim Pesanan ke WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Alert Notification Toast Card -->
+    <div id="custom-notification" class="fixed top-24 right-5 bg-navy text-white p-4 rounded-2xl shadow-xl border-l-4 border-gold z-50 flex items-center space-x-3 hidden opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-xl text-gold"></i>
+        <div>
+            <h4 class="font-bold text-sm">Notifikasi Berhasil</h4>
+            <p class="text-xs text-blue-100" id="notification-message">Pesan Anda berhasil dikirim.</p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CONTROLLER LOGIC -->
+    <script>
+        // DOM Element Selectors safely wrapped on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const bookingModal = document.getElementById('booking-modal');
+            const calcUnits = document.getElementById('calc-units');
+
+            // Toggle Mobile Menu open state safely
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Close booking modal when backdrop area is clicked safely
+            if (bookingModal) {
+                bookingModal.addEventListener('click', (e) => {
+                    if (e.target === bookingModal) {
+                        closeBookingModal();
+                    }
+                });
+            }
+
+            // Watch manual keyboard inputs on calculator unit box safely
+            if (calcUnits) {
+                calcUnits.addEventListener('change', () => {
+                    updateCalculations();
+                });
+            }
+
+            // Trigger default state on startup
+            const breezeWaves = document.querySelectorAll('#breeze-container div');
+            breezeWaves.forEach(wave => {
+                if (wave) wave.style.opacity = "1";
+            });
+            const acFlap = document.getElementById('ac-flap');
+            if (acFlap) {
+                acFlap.style.transform = "rotate(15deg)";
+            }
+        });
+
+        // --- INTERACTIVE MOCK AC REMOTE LOGIC ---
+        let acPowerActive = true;
+        let acTemperature = 16;
+
+        function toggleAcPower() {
+            const ledStatus = document.getElementById('ac-led-status');
+            const statusText = document.getElementById('ac-status-text');
+            const tempScreen = document.getElementById('ac-temp-screen');
+            const powerLed = document.getElementById('ac-power-led');
+            const flap = document.getElementById('ac-flap');
+            const screenBg = document.getElementById('ac-screen-bg');
+            const btnPower = document.getElementById('btn-power');
+            
+            const breezeWaves = document.querySelectorAll('#breeze-container div');
+
+            acPowerActive = !acPowerActive;
+
+            if (acPowerActive) {
+                // Turn AC ON
+                if (ledStatus) ledStatus.className = "w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse";
+                if (statusText) statusText.innerText = "AC Aktif (Cooling)";
+                if (tempScreen) {
+                    tempScreen.innerText = acTemperature + "°C";
+                    tempScreen.className = "text-xl font-mono font-black text-blue-600 tracking-tighter";
+                }
+                if (powerLed) powerLed.className = "w-3 h-1 rounded-full bg-green-500";
+                if (flap) flap.style.transform = "rotate(15deg)";
+                if (screenBg) screenBg.style.opacity = "1";
+                if (btnPower) btnPower.className = "bg-red-600 hover:bg-red-700 text-white font-black py-2.5 px-3 rounded-xl transition flex flex-col items-center justify-center space-y-1 shadow-lg shadow-red-600/20";
+                
+                breezeWaves.forEach(wave => {
+                    if (wave) wave.style.opacity = "1";
+                });
+                showToast("AC Dihidupkan", `AC Komar beroperasi sejuk pada suhu ${acTemperature}°C.`, "bg-navy border-gold");
+            } else {
+                // Turn AC OFF
+                if (ledStatus) ledStatus.className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+                if (statusText) statusText.innerText = "AC Mati (Standby)";
+                if (tempScreen) {
+                    tempScreen.innerText = "--";
+                    tempScreen.className = "text-xl font-mono font-black text-slate-300 tracking-tighter";
+                }
+                if (powerLed) powerLed.className = "w-3 h-1 rounded-full bg-slate-300";
+                if (flap) flap.style.transform = "rotate(0deg)";
+                if (screenBg) screenBg.style.opacity = "0.3";
+                if (btnPower) btnPower.className = "bg-slate-700 hover:bg-slate-600 text-slate-300 font-black py-2.5 px-3 rounded-xl transition flex flex-col items-center justify-center space-y-1 shadow-inner";
+                
+                breezeWaves.forEach(wave => {
+                    if (wave) wave.style.opacity = "0";
+                });
+                showToast("AC Dimatikan", "AC beralih ke mode standby/mati.", "bg-slate-800 border-slate-600");
+            }
+        }
+
+        function changeAcTemp(direction) {
+            if (!acPowerActive) {
+                showToast("AC Belum Aktif", "Silakan nyalakan AC terlebih dahulu dengan tombol merah power!", "bg-amber-700 border-gold");
+                return;
+            }
+
+            let nextTemp = acTemperature + direction;
+            if (nextTemp < 16) {
+                showToast("Suhu Minimum", "Suhu pendinginan terdingin adalah 16°C.", "bg-blue-900 border-gold");
+                return;
+            }
+            if (nextTemp > 30) {
+                showToast("Suhu Maksimum", "Suhu tertinggi hemat energi adalah 30°C.", "bg-amber-600 border-gold");
+                return;
+            }
+
+            acTemperature = nextTemp;
+            const tempScreen = document.getElementById('ac-temp-screen');
+            if (tempScreen) tempScreen.innerText = acTemperature + "°C";
+            showToast("Suhu Diubah", `Suhu disetel ke ${acTemperature}°C.`, "bg-navy border-gold");
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('hidden');
+            }
+        }
+
+        // --- REAL-TIME CALCULATOR INTERACTION ---
+        let addonFreon = false;
+        let addonUnmount = false;
+
+        function incrementUnits() {
+            const input = document.getElementById('calc-units');
+            if (input) {
+                let val = parseInt(input.value) || 1;
+                if (val < 50) {
+                    input.value = val + 1;
+                    updateCalculations();
+                }
+            }
+        }
+
+        function decrementUnits() {
+            const input = document.getElementById('calc-units');
+            if (input) {
+                let val = parseInt(input.value) || 1;
+                if (val > 1) {
+                    input.value = val - 1;
+                    updateCalculations();
+                }
+            }
+        }
+
+        function toggleAddon(type) {
+            const label = document.getElementById(`addon-${type}-label`);
+            const checkIcon = document.getElementById(`addon-${type}-check`);
+            const inputCheckbox = document.getElementById(`calc-addon-${type}`);
+
+            if (!inputCheckbox) return;
+
+            if (type === 'freon') {
+                addonFreon = inputCheckbox.checked;
+                if (label && checkIcon) {
+                    if (addonFreon) {
+                        label.className = "border-2 border-navy bg-iceblue rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all";
+                        checkIcon.className = "fa-solid fa-square-check text-navy text-base";
+                    } else {
+                        label.className = "border border-slate-200 rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all hover:bg-slate-50";
+                        checkIcon.className = "fa-regular fa-square text-slate-300 text-base";
+                    }
+                }
+            } else if (type === 'unmount') {
+                addonUnmount = inputCheckbox.checked;
+                if (label && checkIcon) {
+                    if (addonUnmount) {
+                        label.className = "border-2 border-navy bg-iceblue rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all";
+                        checkIcon.className = "fa-solid fa-square-check text-navy text-base";
+                    } else {
+                        label.className = "border border-slate-200 rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all hover:bg-slate-50";
+                        checkIcon.className = "fa-regular fa-square text-slate-300 text-base";
+                    }
+                }
+            }
+            updateCalculations();
+        }
+
+        function updateCalculations() {
+            const unitsInput = document.getElementById('calc-units');
+            if (!unitsInput) return;
+
+            let units = parseInt(unitsInput.value) || 1;
+            if (units < 1) units = 1;
+
+            const selectedRadio = document.querySelector('input[name="calc-service-type"]:checked');
+            if (!selectedRadio) return;
+
+            const serviceType = selectedRadio.value;
+            
+            const washLabel = document.getElementById('calc-service-wash-label');
+            const overhaulLabel = document.getElementById('calc-service-overhaul-label');
+            const washCheck = document.getElementById('calc-service-wash-check');
+            const overhaulCheck = document.getElementById('calc-service-overhaul-check');
+
+            let ratePerUnit = 75000;
+            if (serviceType === 'overhaul') {
+                ratePerUnit = 350000;
+                if (overhaulLabel) overhaulLabel.className = "border-2 border-navy bg-iceblue rounded-2xl p-4 flex items-center justify-between cursor-pointer transition relative";
+                if (overhaulCheck) overhaulCheck.className = "fa-solid fa-circle-check text-navy text-lg";
+                if (washLabel) washLabel.className = "border-2 border-slate-200 bg-white rounded-2xl p-4 flex items-center justify-between cursor-pointer transition relative";
+                if (washCheck) washCheck.className = "fa-regular fa-circle text-slate-300 text-lg";
+            } else {
+                if (washLabel) washLabel.className = "border-2 border-navy bg-iceblue rounded-2xl p-4 flex items-center justify-between cursor-pointer transition relative";
+                if (washCheck) washCheck.className = "fa-solid fa-circle-check text-navy text-lg";
+                if (overhaulLabel) overhaulLabel.className = "border-2 border-slate-200 bg-white rounded-2xl p-4 flex items-center justify-between cursor-pointer transition relative";
+                if (overhaulCheck) overhaulCheck.className = "fa-regular fa-circle text-slate-300 text-lg";
+            }
+
+            let total = units * ratePerUnit;
+
+            if (addonFreon) total += (150000 * units);
+            if (addonUnmount) total += (100000 * units);
+
+            const displayTotal = document.getElementById('calc-total-display');
+            if (displayTotal) {
+                displayTotal.innerText = "Rp " + total.toLocaleString('id-ID');
+            }
+        }
+
+        function bookWithCalculatedPrice() {
+            const unitsInput = document.getElementById('calc-units');
+            if (!unitsInput) return;
+
+            const units = unitsInput.value;
+            const selectedRadio = document.querySelector('input[name="calc-service-type"]:checked');
+            let selectedServiceText = "Cuci AC Split (Regular)";
+
+            if (selectedRadio && selectedRadio.value === 'overhaul') {
+                selectedServiceText = "Service Overhaul (Cuci Turun Evap)";
+            }
+
+            openBookingModal(selectedServiceText);
+            const modalUnitsInput = document.getElementById('booking-units');
+            if (modalUnitsInput) {
+                modalUnitsInput.value = units;
+            }
+        }
+
+        // --- BOOKING MODAL CONTROL LOGIC ---
+        function openBookingModal(preselectedService = null) {
+            const bookingModal = document.getElementById('booking-modal');
+            const modalCard = document.getElementById('modal-card');
+
+            if (!bookingModal || !modalCard) return;
+
+            if (preselectedService) {
+                const serviceSelect = document.getElementById('booking-service');
+                if (serviceSelect) {
+                    for (let i = 0; i < serviceSelect.options.length; i++) {
+                        if (serviceSelect.options[i].value.includes(preselectedService) || preselectedService.includes(serviceSelect.options[i].value)) {
+                            serviceSelect.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            bookingModal.classList.remove('hidden');
+            setTimeout(() => {
+                bookingModal.classList.remove('opacity-0');
+                modalCard.classList.remove('scale-95');
+                modalCard.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeBookingModal() {
+            const bookingModal = document.getElementById('booking-modal');
+            const modalCard = document.getElementById('modal-card');
+
+            if (!bookingModal || !modalCard) return;
+
+            modalCard.classList.add('scale-95');
+            modalCard.classList.remove('scale-100');
+            bookingModal.classList.add('opacity-0');
+            setTimeout(() => {
+                bookingModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // --- TOAST NOTIFICATION UTILITY ---
+        function showToast(title, text, styleClass = "bg-navy") {
+            const toast = document.getElementById('custom-notification');
+            if (!toast) return;
+
+            toast.className = `fixed top-24 right-5 text-white p-4 rounded-2xl shadow-xl border-l-4 border-gold z-50 flex items-center space-x-3 transition-all duration-300 ${styleClass}`;
+            
+            const toastHeader = toast.querySelector('h4');
+            const toastPara = toast.querySelector('p');
+
+            if (toastHeader) toastHeader.innerText = title;
+            if (toastPara) toastPara.innerText = text;
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                toast.classList.remove('opacity-100');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 4000);
+        }
+
+        // --- FORM SUBMISSION TO WHATSAPP ---
+        function handleFormSubmission(event) {
+            event.preventDefault();
+
+            const nameEl = document.getElementById('booking-name');
+            const phoneEl = document.getElementById('booking-phone');
+            const serviceEl = document.getElementById('booking-service');
+            const unitsEl = document.getElementById('booking-units');
+            const addressEl = document.getElementById('booking-address');
+
+            if (!nameEl || !phoneEl || !serviceEl || !unitsEl || !addressEl) return;
+
+            const name = nameEl.value;
+            const phone = phoneEl.value;
+            const service = serviceEl.value;
+            const units = unitsEl.value;
+            const address = addressEl.value;
+
+            // Formatted air conditioner order template message
+            const message = `Halo Cuci AC Komar! ❄️\nSaya ingin memesan jasa service/cuci AC dengan rincian berikut:\n\n*Nama:* ${name}\n*No. HP/WA:* ${phone}\n*Layanan:* ${service}\n*Jumlah Unit AC:* ${units} Unit\n*Alamat:* ${address}\n\nMohon untuk segera dijadwalkan kunjungan teknisi ke lokasi saya. Terima kasih banyak!`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const waNumber = "6281310247505"; // Pak Komar Business WhatsApp
+            const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodedMessage}`;
+
+            closeBookingModal();
+            showToast("Sukses", "Membuka WhatsApp untuk mengirim rincian pesanan Anda...", "bg-green-700");
+
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
